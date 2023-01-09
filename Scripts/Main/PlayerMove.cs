@@ -4,11 +4,19 @@ using UnityEngine;
 
 public class PlayerMove : MonoBehaviour
 {
-    public float mouseSensetivity = 1000;
-    public float PlayerSpeed = 12;
-    public float jumpHeinght = 3;
-    public Transform PlayerBody, Camera;
+    public float mouseSensetivity = 800;
+    public float PlayerSpeed = 8;
+    public float PlayerSpeed_Sprint = 15;
+    public float PlayerSpeed_Sneak = 2;
+    public float jumpHeinght = 2;
+    public Transform PlayerBody, Head;
     public CharacterController controller;
+
+    public Animator anim;
+    public GameObject Ragdoll;
+    public bool IsRagdoll = false;
+
+    public KeyCode KC_Jump, KC_Sprint, KC_Sneak;
 
     public Transform groundCheck;
     public float groundDistance = 0.4f;
@@ -21,6 +29,7 @@ public class PlayerMove : MonoBehaviour
 
     private void Start()
     {
+        MakeRagdoll(false);
         Cursor.lockState = CursorLockMode.Locked;
     }
 
@@ -33,16 +42,22 @@ public class PlayerMove : MonoBehaviour
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
 
-        if(isGrounded && velocity.y < 0){velocity.y = -2f;}
+        if (isGrounded && velocity.y < 0) { velocity.y = -2f; }
 
-        float x,z;
+        float x, z;
         x = Input.GetAxis("Horizontal");
         z = Input.GetAxis("Vertical");
 
         Vector3 move = PlayerBody.right * x + PlayerBody.forward * z;
-        controller.Move(move * PlayerSpeed * Time.deltaTime);
+        float MultiplySpeed = PlayerSpeed;
+        if (Input.GetKey(KC_Sneak)) { MultiplySpeed = PlayerSpeed_Sneak; }
+        else
+        {
+            if (Input.GetKey(KC_Sprint)) { MultiplySpeed = PlayerSpeed_Sprint; }
+        }
+        controller.Move(move * MultiplySpeed * Time.deltaTime);
 
-        if(Input.GetButtonDown("Jump") && isGrounded)
+        if (Input.GetKeyDown(KC_Jump) && isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeinght * -2f * gravity);
         }
@@ -59,7 +74,28 @@ public class PlayerMove : MonoBehaviour
         xRotate = Mathf.Clamp(xRotate, -90f, 90f);
 
 
-        Camera.localRotation = Quaternion.Euler(xRotate, 0, 0);
+        Head.localRotation = Quaternion.Euler(xRotate, 0, 0);
         PlayerBody.Rotate(Vector3.up * mouseX);
+    }
+
+    public void MakeRagdoll(bool make)
+    {
+        for (int i = 0; i < Ragdoll.transform.childCount; i++)
+        {
+            GameObject obj = Ragdoll.transform.GetChild(i).gameObject;
+            Debug.Log("Hello");
+            Rigidbody[] rb = obj.GetComponents<Rigidbody>();
+            foreach (Rigidbody rb_ in rb)
+            {
+                rb_.isKinematic = !make;
+                Debug.Log(rb_.isKinematic);
+            }
+            Collider[] col = obj.GetComponents<Collider>();
+            foreach (Collider col_ in col)
+            {
+                col_.enabled = make;
+            }
+        }
+        IsRagdoll = make;
     }
 }
