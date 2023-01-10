@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Animations.Rigging;
 
 public class PlayerMove : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class PlayerMove : MonoBehaviour
     public float jumpHeinght = 2;
     public Transform PlayerBody, Head;
     public CharacterController controller;
+    public Basa WC;
 
     public Animator anim;
     public GameObject Ragdoll;
@@ -29,15 +31,19 @@ public class PlayerMove : MonoBehaviour
 
     private void Start()
     {
-        MakeRagdoll(false);
+       // MakeRagdoll(false);
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    void Update()
+    private void LateUpdate()
     {
         UpdateCameraMove();
-        UpdatePlayerMove();
     }
+
+  /*  void Update()
+    {
+        UpdatePlayerMove();
+    }*/
     void UpdatePlayerMove()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
@@ -71,29 +77,34 @@ public class PlayerMove : MonoBehaviour
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensetivity * Time.deltaTime;
 
         xRotate -= mouseY;
-        xRotate = Mathf.Clamp(xRotate, -90f, 90f);
+        xRotate = Mathf.Clamp(xRotate, -57f, 90f);
 
 
-        Head.localRotation = Quaternion.Euler(xRotate, 0, 0);
-        PlayerBody.Rotate(Vector3.up * mouseX);
+        Head.localRotation = Quaternion.Euler(0, 0, -xRotate);
+       // PlayerBody.Rotate(Vector3.up * mouseX);
     }
 
     public void MakeRagdoll(bool make)
     {
-        for (int i = 0; i < Ragdoll.transform.childCount; i++)
+        List<GameObject> AllObjects = WC.GetAllChildrensToObject(Ragdoll);
+        for (int x = 0; x < AllObjects.Count; x++)
         {
-            GameObject obj = Ragdoll.transform.GetChild(i).gameObject;
-            Debug.Log("Hello");
-            Rigidbody[] rb = obj.GetComponents<Rigidbody>();
-            foreach (Rigidbody rb_ in rb)
+            GameObject obj_ = AllObjects[x];
+            for (int i = 0; i < obj_.transform.childCount; i++)
             {
-                rb_.isKinematic = !make;
-                Debug.Log(rb_.isKinematic);
-            }
-            Collider[] col = obj.GetComponents<Collider>();
-            foreach (Collider col_ in col)
-            {
-                col_.enabled = make;
+                GameObject obj = obj_.transform.GetChild(i).gameObject;
+                Debug.Log("Hello");
+                Rigidbody[] rb = obj.GetComponents<Rigidbody>();
+                foreach (Rigidbody rb_ in rb)
+                {
+                    rb_.isKinematic = !make;
+                    Debug.Log(rb_.isKinematic);
+                }
+                Collider[] col = obj.GetComponents<Collider>();
+                foreach (Collider col_ in col)
+                {
+                    col_.enabled = make;
+                }
             }
         }
         IsRagdoll = make;
