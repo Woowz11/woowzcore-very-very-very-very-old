@@ -150,7 +150,7 @@ namespace BzKovSoft.RagdollTemplate.Scripts.Charachter
 			// help the character turn faster (this is in addition to root rotation in the animation)
 			float turnSpeed = Mathf.Lerp(StationaryTurnSpeed, MovingTurnSpeed,
 										 _forwardAmount);
-			transform.Rotate(0, _turnAmount * turnSpeed * Time.deltaTime, 0);
+			//transform.Rotate(0, _turnAmount * turnSpeed * Time.deltaTime, 0);
 		}
 
 		private void HandleAirborneVelocities()
@@ -213,7 +213,7 @@ namespace BzKovSoft.RagdollTemplate.Scripts.Charachter
 			UpdatePlayerPosition(deltaPos);
 
 			// apply animator rotation
-			transform.rotation *= _animator.deltaRotation;
+			//transform.rotation *= _animator.deltaRotation;
 			_jumpPressed = false;
 		}
 	}

@@ -4,6 +4,14 @@ using UnityEngine;
 
 public class Basa : MonoBehaviour
 {
+
+    public Vector4 GenerateSeed()
+    {
+        Vector4 result = new Vector4(100000000,100000000,100000000,100000000);
+        result += new Vector4((int)Random.Range(0,899999999),(int)Random.Range(0,899999999),(int)Random.Range(0,899999999),(int)Random.Range(0,899999999));
+        return result;
+    }
+
     public List<GameObject> GetAllChildrensToObject(GameObject obj)
     {
         List<GameObject> Result = new List<GameObject>(){obj};

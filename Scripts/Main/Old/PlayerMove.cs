@@ -25,13 +25,14 @@ public class PlayerMove : MonoBehaviour
     public LayerMask groundMask;
 
     float xRotate = 0;
+    float yRotate = 0;
     float gravity = -9.81f;
     Vector3 velocity;
     bool isGrounded;
 
     private void Start()
     {
-       // MakeRagdoll(false);
+        // MakeRagdoll(false);
         Cursor.lockState = CursorLockMode.Locked;
     }
 
@@ -40,10 +41,10 @@ public class PlayerMove : MonoBehaviour
         UpdateCameraMove();
     }
 
-  /*  void Update()
-    {
-        UpdatePlayerMove();
-    }*/
+    /*  void Update()
+      {
+          UpdatePlayerMove();
+      }*/
     void UpdatePlayerMove()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
@@ -77,11 +78,13 @@ public class PlayerMove : MonoBehaviour
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensetivity * Time.deltaTime;
 
         xRotate -= mouseY;
-        xRotate = Mathf.Clamp(xRotate, -57f, 90f);
+        xRotate = Mathf.Clamp(xRotate, -110f, 37f);
 
+        yRotate -= mouseX;
+        yRotate = Mathf.Clamp(yRotate, -90, 90);
 
-        Head.localRotation = Quaternion.Euler(0, 0, -xRotate);
-       // PlayerBody.Rotate(Vector3.up * mouseX);
+        Head.localRotation = Quaternion.Euler(yRotate, 0, -xRotate);
+        //PlayerBody.Rotate(Vector3.up * mouseX);
     }
 
     public void MakeRagdoll(bool make)

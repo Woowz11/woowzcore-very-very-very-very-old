@@ -55,9 +55,5 @@ namespace BzKovSoft.RagdollTemplate.Scripts.Charachter
 
 			_airVelocity = Vector3.zero;
 		}
-		void asd()
-		{
-
-		}
 	}
 }

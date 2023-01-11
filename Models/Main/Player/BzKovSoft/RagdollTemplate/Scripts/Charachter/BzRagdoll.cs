@@ -31,7 +31,7 @@ namespace BzKovSoft.RagdollTemplate.Scripts.Charachter
 		const float RagdollToMecanimBlendTime = 0.5f;   //How long do we blend when transitioning from ragdolled to animated
 		readonly List<RigidComponent> _rigids = new List<RigidComponent>();
 		readonly List<TransformComponent> _transforms = new List<TransformComponent>();
-		Transform _hipsTransform;
+		public Transform _hipsTransform;
 		Rigidbody _hipsTransformRigid;
 		Vector3 _storedHipsPosition;
 		Vector3 _storedHipsPositionPrivAnim;
@@ -89,7 +89,9 @@ namespace BzKovSoft.RagdollTemplate.Scripts.Charachter
 		void Start()
 		{
 			_anim = GetComponent<Animator>();
-			_hipsTransform = _anim.GetBoneTransform(HumanBodyBones.Hips);
+			//if(_anim == null){UnityEngine.Debug.Log("hi");}else{UnityEngine.Debug.Log("BYE!!!!!!!!!! >:(((((((");}
+			//_hipsTransform = _anim.GetBoneTransform(HumanBodyBones.Head);
+			if(_hipsTransform == null){UnityEngine.Debug.Log("hi");}else{UnityEngine.Debug.Log("BYE!!!!!!!!!! >:((((((("); }
 			_hipsTransformRigid = _hipsTransform.GetComponent<Rigidbody>();
 			_bzRagdollCharacter = GetComponent<IBzRagdollCharacter>();
 
