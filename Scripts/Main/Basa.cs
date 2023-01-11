@@ -4,17 +4,28 @@ using UnityEngine;
 
 public class Basa : MonoBehaviour
 {
+    [Range(0, 99)]
+    public int Generate_Settings_Adequacy;//Насколько карта будет адекватной
+    [Range(0, 99)]
+    public int Generate_Settings_Creepiness;//Насколько карта будет криповой
+    public bool HaveGore; //Будет расчленёнка, скримеры короче самый криповый уровень
 
-    public Vector4 GenerateSeed()
+    public string GenerateSeed()
     {
-        Vector4 result = new Vector4(100000000,100000000,100000000,100000000);
-        result += new Vector4((int)Random.Range(0,899999999),(int)Random.Range(0,899999999),(int)Random.Range(0,899999999),(int)Random.Range(0,899999999));
+        Generate_Settings_Adequacy = (int)Random.Range(0, 100);
+        Generate_Settings_Creepiness = (int)Random.Range(0, 100);
+
+        string result;
+        int SeedPart = 100000000 + (int)Random.Range(0, 900000000);
+        int SeedSettings = 10000 + Generate_Settings_Creepiness + Generate_Settings_Adequacy * 100;
+
+        result = SeedPart.ToString() + ((int)Random.Range(0, 10)).ToString() + SeedSettings.ToString(); 
         return result;
     }
 
     public List<GameObject> GetAllChildrensToObject(GameObject obj)
     {
-        List<GameObject> Result = new List<GameObject>(){obj};
+        List<GameObject> Result = new List<GameObject>() { obj };
         int AllChildrens = obj.transform.childCount;
         if (AllChildrens > 0)
         {
@@ -25,7 +36,7 @@ public class Basa : MonoBehaviour
                 List<GameObject> All_Childrens_from_childrens = GetAllChildrensToObject(obj.transform.GetChild(i).gameObject);
                 Result_Children.AddRange(All_Childrens_from_childrens);
             }
-            for(int x = 0; x < Result_Children.Count; x++)
+            for (int x = 0; x < Result_Children.Count; x++)
             {
                 Result.Add(Result_Children[x]);
             }
