@@ -8,18 +8,21 @@ public class Basa : MonoBehaviour
     public int Generate_Settings_Adequacy;//Насколько карта будет адекватной
     [Range(0, 99)]
     public int Generate_Settings_Creepiness;//Насколько карта будет криповой
-    public bool HaveGore; //Будет расчленёнка, скримеры короче самый криповый уровень
+    [Range(0, 999)]
+    public int Generate_Settings_Map;
 
     public string GenerateSeed()
     {
         Generate_Settings_Adequacy = (int)Random.Range(0, 100);
         Generate_Settings_Creepiness = (int)Random.Range(0, 100);
+        Generate_Settings_Map = (int)Random.Range(0, 1000);
 
         string result;
         int SeedPart = 100000000 + (int)Random.Range(0, 900000000);
         int SeedSettings = 10000 + Generate_Settings_Creepiness + Generate_Settings_Adequacy * 100;
+        int SeedMap = 1000 + Generate_Settings_Map;
 
-        result = SeedPart.ToString() + ((int)Random.Range(0, 10)).ToString() + SeedSettings.ToString(); 
+        result = SeedPart.ToString() + SeedMap.ToString() + SeedSettings.ToString(); 
         return result;
     }
 
