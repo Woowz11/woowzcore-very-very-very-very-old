@@ -5,6 +5,8 @@ using UnityEngine;
 public class MapScript : MonoBehaviour
 {
     public GenerateWorld GW;
+    public string MapName = "Heaven", MapNameRus = "Небесье", MapDescription = "A kind of space in the infinity of a void filled with clouds under a blue sky, a space observed by entities calling themselves angels, a world full of meaningless walking, a world leaving no choice but to jump to the bottom.", MapDescriptionRus = "Некое пространство, находящиеся в бесконечности пустоты заполненной облаками под голубым небом, данное пространство наблюдается сущностями, называющими себя ангелами, мир полный бессмысленной ходьбы, мир не оставляющий выбора - прыгать в низ.";
+    public int MapID = 1;
 
     [Header("Переменные скрипта (Нужно заполнить!)")]
     [Tooltip("Скорость вращения неба и глобального источника света")]
@@ -42,7 +44,7 @@ public class MapScript : MonoBehaviour
         GW.GlobalLightTransform.eulerAngles = new Vector3(0,Rotation,0);
         SkyMaterial.SetFloat("Cubemap_Rotation", (Rotation * Mathf.Deg2Rad));
 
-        if(Clouds == null){Debug.LogError("Map doesn't have clouds!"); return;}
+        if(Clouds == null){Debug.LogError("На карте нету объекта облаков (Level 001)!"); return;}
         Clouds.position = GW.Player.transform.position + new Vector3(0,Clouds_Offset_y,0);
     }
 

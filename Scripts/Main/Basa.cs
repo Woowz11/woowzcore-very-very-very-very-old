@@ -11,6 +11,14 @@ public class Basa : MonoBehaviour
     [Range(0, 999)]
     public int Generate_Settings_Map;
 
+    public void PrintSymbols(string str)
+    {
+        foreach(var c in str)
+        {
+            Debug.Log("Symbol : ["+c+"]");
+        }
+    }
+
     public string GenerateSeed()
     {
         Generate_Settings_Adequacy = (int)Random.Range(0, 100);
