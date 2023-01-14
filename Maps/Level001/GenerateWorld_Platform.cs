@@ -11,6 +11,7 @@ public class GenerateWorld_Platform : MonoBehaviour
     {
         Transform Platform = this.gameObject.transform;
         
+        Debug.LogWarning(MS.GW.basa.GetRandomFromSeed(MS.GW.ConvertSeed(MS.GW.PublicSeed,1,5,7),Platform));
 
     }
 }

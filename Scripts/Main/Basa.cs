@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,24 +14,38 @@ public class Basa : MonoBehaviour
 
     public void PrintSymbols(string str)
     {
-        foreach(var c in str)
+        foreach (var c in str)
         {
-            Debug.Log("Symbol : ["+c+"]");
+            Debug.Log("Symbol : [" + c + "]");
         }
     }
 
+    public float GetRandomFromSeed(int seed, Transform Position = null)
+    {
+        System.Random rand = new System.Random(seed);
+
+        if (Position != null)
+        {
+            rand = new System.Random(seed + (int)(Position.position.x*100) - (int)(Position.position.y*100) + (int)(Position.position.z*100));
+        }
+
+        int result = rand.Next();
+
+        return result;
+   }
+
     public string GenerateSeed()
     {
-        Generate_Settings_Adequacy = (int)Random.Range(0, 100);
-        Generate_Settings_Creepiness = (int)Random.Range(0, 100);
-        Generate_Settings_Map = (int)Random.Range(0, 1000);
+        Generate_Settings_Adequacy = (int)UnityEngine.Random.Range(0, 100);
+        Generate_Settings_Creepiness = (int)UnityEngine.Random.Range(0, 100);
+        Generate_Settings_Map = (int)UnityEngine.Random.Range(0, 1000);
 
         string result;
-        int SeedPart = 100000000 + (int)Random.Range(0, 900000000);
+        int SeedPart = 100000000 + (int)UnityEngine.Random.Range(0, 900000000);
         int SeedSettings = 10000 + Generate_Settings_Creepiness + Generate_Settings_Adequacy * 100;
         int SeedMap = 1000 + Generate_Settings_Map;
 
-        result = SeedPart.ToString() + SeedMap.ToString() + SeedSettings.ToString(); 
+        result = SeedPart.ToString() + SeedMap.ToString() + SeedSettings.ToString();
         return result;
     }
 

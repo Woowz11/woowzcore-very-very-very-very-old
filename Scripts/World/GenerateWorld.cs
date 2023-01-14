@@ -17,7 +17,7 @@ public class GenerateWorld : MonoBehaviour
     public string PublicSeed;
     public int MaxSeedLength = 18; /*9 максимальное число для обычного цифрового сида*/
 
-    public void Start()
+    public void Awake()
     {
         Generate(basa.GenerateSeed());
     }
@@ -195,8 +195,6 @@ public class GenerateWorld : MonoBehaviour
         if (seed.Length != MaxSeedLength) { Debug.LogError("Сид должен быть '" + MaxSeedLength + "' в длину!"); }
         Debug.Log("World Seed = " + seed + " (" + seed.Length + " = " + MaxSeedLength + ")");
         PublicSeed = seed;
-
-        Debug.Log(ConvertSeed(seed, 0, 9, 0) + " / " + ConvertSeed(seed, 0, 9, 2) + " / " + ConvertSeed(seed, 0, 9, 1));
 
         Generate_Sky(ConvertSeed(seed, 1, 4, ConvertSeed(seed, 0, 1, 3)));
     }
