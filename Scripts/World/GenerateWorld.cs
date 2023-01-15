@@ -3,7 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
-
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 public class GenerateWorld : MonoBehaviour
 {
     public Light GlobalLight;
@@ -13,15 +14,86 @@ public class GenerateWorld : MonoBehaviour
 
     public Basa basa;
     public GameObject Player;
+    public PlayerMovement Player_M;
 
     public string PublicSeed;
     public int MaxSeedLength = 18; /*9 максимальное число для обычного цифрового сида*/
 
     public void Awake()
     {
+        SaveCameraParams();
         Generate(basa.GenerateSeed());
     }
     #region other
+
+    public VolumeComponent[] VolumeDefault;
+
+    public float ConvertObjToFloat(object value)
+    {
+
+        return (float)Convert.ToDouble(value);
+    }
+
+    public void SetCameraVolume_ChromaticAberration(float value)
+    {
+        GameObject volume_obj = Camera.main.transform.parent.Find("Global Volume").gameObject;
+        VolumeProfile profile = volume_obj.GetComponent<Volume>().profile;
+
+        ChromaticAberration effect;
+
+        if (!profile.TryGet(out effect)) { throw new NullReferenceException(nameof(effect)); }
+
+        effect.intensity.value = value;
+    }
+
+    public void SetCameraVolume_Bloom(string name, object value)
+    {
+        GameObject volume_obj = Camera.main.transform.parent.Find("Global Volume").gameObject;
+        VolumeProfile profile = volume_obj.GetComponent<Volume>().profile;
+
+        Bloom effect;
+
+        if (!profile.TryGet(out effect)) { throw new NullReferenceException(nameof(effect)); }
+
+        switch (name)
+        {
+            case "Intensity":
+                effect.intensity.value = ConvertObjToFloat(value); break;
+            case "Threshold":
+                effect.threshold.value = ConvertObjToFloat(value); break;
+            case "Scatter":
+                effect.scatter.value = ConvertObjToFloat(value); break;
+            case "Tint":
+                effect.tint.value = (Color)value; break;
+            case "Clamp":
+                effect.clamp.value = ConvertObjToFloat(value); break;
+            case "HQF":
+                effect.highQualityFiltering.value = (bool)value; break;
+            case "Skip Iterations":
+                effect.skipIterations.value = (int)value; break;
+            case "Dirt Texture":
+                effect.dirtTexture.value = (Texture)value; break;
+            case "Dirt Intensity":
+                effect.dirtIntensity.value = ConvertObjToFloat(value); break;
+            default:
+                Debug.LogError("Переменной '"+name+"' не существует!"); break;
+        }
+    }
+
+    public void SaveCameraParams()
+    {
+        GameObject volume_obj = Camera.main.transform.parent.Find("Global Volume").gameObject;
+        Volume volume = volume_obj.GetComponent<Volume>();
+        VolumeComponent[] effects = volume.profile.components.ToArray();
+        VolumeDefault = effects;
+    }
+    public void ResetCameraParams()
+    {
+        GameObject volume_obj = Camera.main.transform.parent.Find("Global Volume").gameObject;
+        Volume volume = volume_obj.GetComponent<Volume>();
+        volume.profile.components = VolumeDefault.ToList();
+    }
+
     public static string ReverseString(string s)
     {
         char[] charArray = s.ToCharArray();
@@ -188,6 +260,10 @@ public class GenerateWorld : MonoBehaviour
         GlobalLight.transform.rotation = Quaternion.Euler(46.7f, 40.8f, 46.8f);
         Debug.Log("Глобальный источник света был изменён на дефолт!");
     }
+    public void ResetMiscellaneous()
+    {
+        Physics.gravity = new Vector3(0,-9.81f,0);
+    }
 
     #endregion
     public void Generate(string seed)
@@ -196,7 +272,17 @@ public class GenerateWorld : MonoBehaviour
         Debug.Log("World Seed = " + seed + " (" + seed.Length + " = " + MaxSeedLength + ")");
         PublicSeed = seed;
 
+        ResetMiscellaneous();
+        ResetCameraParams();
+        Generate_VolumeCamera();
+
         Generate_Sky(ConvertSeed(seed, 1, 4, ConvertSeed(seed, 0, 1, 3)));
+        Map.SendMessage("MS_Generate");
+    }
+
+    public void Generate_VolumeCamera()
+    {
+        Map.SendMessage("MS_GenerateCameraVolume");
     }
 
     public void Generate_Sky(int seed)

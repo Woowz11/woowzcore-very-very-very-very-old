@@ -18,11 +18,25 @@ public class MapScript : MonoBehaviour
 
     public Transform Clouds;
 
+    public Material Platforms_material,Platforms_material_dark;
+
+    public int Material_Change_power = 1;
+
     public Material SkyMaterial;
 
     public bool Loaded;
     public float Rotation;
 
+    public void MS_Generate()
+    {
+        Material_Change_power = (int)(GW.basa.GetRandomFromSeed(GW.ConvertSeed(GW.PublicSeed, 2, 3, 0), this.gameObject.transform) * 16);
+        Physics.gravity = new Vector3(0,-3,0);
+    }
+
+    public void MS_GenerateCameraVolume()
+    {
+        GW.SetCameraVolume_Bloom("Intensity",5);
+    }
 
     public void MS_GenerateSky()
     {
@@ -46,6 +60,20 @@ public class MapScript : MonoBehaviour
 
         if(Clouds == null){Debug.LogError("На карте нету объекта облаков (Level 001)!"); return;}
         Clouds.position = GW.Player.transform.position + new Vector3(0,Clouds_Offset_y,0);
+
+        float x = 0;
+        if (GW.Player.transform.position.y < 0)
+        {
+            x = Mathf.Abs(GW.Player.transform.position.y/10);
+        }
+        SkyMaterial.SetVector("Bottom_Sizes",new Vector4(-0.01f,0.11f+x,0,0));
+    }
+
+    private void OnApplicationQuit()
+    {
+        SkyMaterial.SetVector("Bottom_Sizes",new Vector4(-0.01f,0.11f,0,0));
+        Platforms_material.SetColor("Color_",new Color32(188,188,188,255));
+        Platforms_material_dark.SetColor("Color_",new Color32(171,171,171,255));
     }
 
 }

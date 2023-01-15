@@ -4647,10 +4647,10 @@
     "m_Guid": {
         "m_GuidSerialized": "0c3af570-d3a5-4a1a-be11-f487c9233d96"
     },
-    "m_Name": "Color",
+    "m_Name": "Color_",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Color",
-    "m_DefaultReferenceName": "_Color",
+    "m_RefNameGeneratedByDisplayName": "Color_",
+    "m_DefaultReferenceName": "Color_",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_Precision": 0,
@@ -6039,7 +6039,7 @@
     "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
     "m_ObjectId": "a76182c757be4aeb989cad2dafe03185",
     "m_Id": 0,
-    "m_DisplayName": "Color",
+    "m_DisplayName": "Color_",
     "m_SlotType": 1,
     "m_Hidden": false,
     "m_ShaderOutputName": "Out",

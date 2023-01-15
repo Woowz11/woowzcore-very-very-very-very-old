@@ -20,6 +20,22 @@ public class Basa : MonoBehaviour
         }
     }
 
+    public bool If_number(float number, float need)
+    {
+        bool result = false;
+        if(number>need){result = true;}
+        return result;
+    }
+
+    public string StringRemoveEnd(string str, int len = 0)
+    {
+        if (str.Length < len)
+        {
+            return string.Empty;
+        }
+        return str.Remove(str.Length - len);
+    }
+
     public float GetRandomFromSeed(int seed, Transform Position = null)
     {
         System.Random rand = new System.Random(seed);
@@ -28,8 +44,10 @@ public class Basa : MonoBehaviour
         {
             rand = new System.Random(seed + (int)(Position.position.x*100) - (int)(Position.position.y*100) + (int)(Position.position.z*100));
         }
+        
+        int randomInt = rand.Next();
 
-        int result = rand.Next();
+        float result = (float)rand.NextDouble();
 
         return result;
    }

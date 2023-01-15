@@ -20,6 +20,8 @@ public class PlayerMovement : MonoBehaviour
     public float PlayerMaxAngle;
     [Tooltip("Радиус сферы которая проверяет на наличие земли что-бы применить переменную 'InGround'")]
     public float InGround_SphereDetectRadius;
+    [Tooltip("Радиус сферы которая генерирует мир")]
+    public float Generate_Distance = 0;
     [Tooltip("Значение клавиш (Бег, Красться, Прыгать)")]
     public KeyCode KeyCode_Run, KeyCode_Sneak, KeyCode_Jump;
     [Space]
@@ -45,8 +47,6 @@ public class PlayerMovement : MonoBehaviour
     public Vector2 Velocity;
     [Tooltip("Игрок находится на земле?")]
     public bool InGround;
-
-
 
     public void Start()
     {
@@ -89,6 +89,9 @@ public class PlayerMovement : MonoBehaviour
     {
         Gizmos.color = Color.blue;
         Gizmos.DrawSphere(GroundDetector.transform.position, InGround_SphereDetectRadius);
+
+        Gizmos.color = new Color32(128, 128, 0, 30);
+        Gizmos.DrawSphere(PlayerBody.position, Generate_Distance);
     }
 
     public void UpdatePlayerMove()
